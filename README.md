@@ -391,7 +391,7 @@ flutter run
 
 Sign in as `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo` (password `password123`). Open **Log Issue**, type a description such as *"Barado yung lababo"* and tap **Suggest category with AI**, **Review urgency** or **Check similar reports**. Cloud mode uses a configured Supabase project and the `BACKEND_MODE=cloud`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` Dart defines. [Backend configuration](tenant_trail/lib/backend/config/app_config.dart)
 
-Android debug builds use the local debug keystore that Gradle creates automatically. Attach an Android device or start an emulator, then run `flutter run` from `tenant_trail/`.
+Attach an Android device or start an emulator, then run `flutter run` from `tenant_trail/`.
 
 ### 11.2 Retrain, update the app and verify
 
