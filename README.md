@@ -72,7 +72,7 @@ Tenant Trail is a Flutter application for documenting maintenance issues in rent
 1. A **landlord** registers a rental unit through Add New Unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
 3. When acknowledging a report, the landlord selects who covers the repair cost (landlord, tenant or both) and then proposes a repair visit. The tenant follows the timeline and can confirm the proposed time or ask to reschedule.
-4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. A resolved record can be exported as a PDF.
+4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. PDF export is available only for resolved reports.
 
 The base app includes email and Google sign-in, password recovery through the `tenanttrail://reset-password` deep link in cloud mode, Terms of Service and Privacy Policy screens, and profile photo selection for both roles.
 
