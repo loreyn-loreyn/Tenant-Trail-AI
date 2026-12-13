@@ -25,7 +25,7 @@ The core is a **multinomial Naive Bayes** text classifier written from scratch i
 |---|---|
 | **Course** | CS 414 – Artificial Intelligence (CS-4101) |
 | **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/1c4e519848b0521c491a0d0e55459872d57e9188) (Flutter and Supabase, `main` at `1c4e5198`) |
-| **Android release** | [v1.2.0](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.2.0) (demo mode, in-memory data). This build predates the current partner app snapshot, expanded urgency rules and room-aware similar-report search. Build from source to try the current version. [How to run](#11-how-to-run) |
+| **Android release** | [Download the v1.3.0 APK](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/download/v1.3.0/Tenant-Trail-AI-1.3.0.apk) to try the app with in-memory demo data. [Release notes and installation](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.3.0) |
 | **Video presentation** | [Presentation with live app demo](presentation.mp4) (9:31) |
 
 ---
