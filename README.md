@@ -11,7 +11,6 @@
 ![Dart](https://img.shields.io/badge/Dart-On--device%20inference-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-Training%20%26%20evaluation-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Backend-Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Android](https://img.shields.io/badge/Release-Android%20v1.2.0-3DDC84?style=flat-square&logo=android&logoColor=white)
 
 </div>
 
@@ -24,10 +23,11 @@ The core is a **multinomial Naive Bayes** text classifier written from scratch i
 
 | | |
 |---|---|
-| **Course** | Artificial Intelligence |
-| **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase; base: `main` at `9cec75d5`) |
-| **Android release** | [v1.2.0](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.2.0) (demo mode, in-memory data) |
-| **Video presentation** | [Presentation](presentation.mp4) |
+| **Course** | CS 414 – Artificial Intelligence (CS-4101) |
+| **Bundled partner app** | [Tenant Trail at `9cec75d5`](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase) |
+| **Newer partner revision** | [Tenant Trail at `2dc1ad7a`](https://github.com/chapsuy/Tenant-Trail/tree/2dc1ad7abe713a53b480abb2383ad2a8aac37062) |
+| **Android release** | [v1.2.0](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.2.0) (demo mode, in-memory data). This build predates the current partner app snapshot, expanded urgency rules and room-aware similar-report search. Build from source to try the current version. [How to run](#11-how-to-run) |
+| **Video presentation** | [Presentation with live app demo](presentation.mp4) (9:31) |
 
 ---
 
@@ -68,12 +68,14 @@ The core is a **multinomial Naive Bayes** text classifier written from scratch i
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record, backed by an in-memory demo store or Supabase. The AI integration uses the partner’s pinned `main` version. See [How to run](#11-how-to-run) for setup.
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record, backed by an in-memory demo store or Supabase. The AI integration on `main` builds on partner commit `9cec75d5`. See [How to run](#11-how-to-run) for setup.
 
 1. A **landlord** registers a rental unit through Add New Unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
-3. The landlord proposes a repair visit and updates the status. The tenant follows the timeline and responds to scheduling proposals.
+3. The landlord acknowledges or declines the report. After acknowledging it, the landlord proposes a repair visit. The tenant follows the timeline and can confirm the proposed time or ask to reschedule.
 4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. A resolved record can be exported as a PDF.
+
+The newer partner revision prompts the landlord to select who covers the repair cost when acknowledging a report. The choices are landlord, tenant or both. [Repair-cost workflow](https://github.com/chapsuy/Tenant-Trail/blob/2dc1ad7abe713a53b480abb2383ad2a8aac37062/tenant_trail/lib/features/issue_details/issue_details_screen.dart)
 
 The base app includes email and Google sign-in, password recovery through the `tenanttrail://reset-password` deep link in cloud mode, Terms of Service and Privacy Policy screens, and profile photo selection for both roles.
 
@@ -227,8 +229,8 @@ The reporter confirms any urgency change and decides whether to keep a flagged p
 
 | Suggests | Example cues (English and Tagalog) |
 |---|---|
-| **High** | sparks, burning smell, *amoy sunog*, smoke (not "smoke alarm/detector"), gas leak, flood, electrical shock, ceiling collapse, exposed wires |
-| **Mid** | no water / no power, *walang tubig / kuryente*, won't flush / close / lock / drain, blocked drain |
+| **High** | sparks, burning smell, *amoy sunog*, smoke (not "smoke alarm/detector"), gas leak, gas smell (*smell gas*, *smells of gas*, *amoy gas*), flooding / flooded (not "floodlight"), electric or electrical shock, *got shocked*, *nakuryente*, fire (not "fire alarm/exit/extinguisher"), ceiling caved in / fell / collapsed, exposed wires |
+| **Mid** | no water (not "no water leak / stain / damage") / no power, *walang tubig / kuryente*, won't flush / close / lock / drain, blocked drain, *baradong lababo / inidoro* |
 | **Low** | cosmetic, paint scuff, small scratch, chipped paint |
 
 The rules recognize a gas smell, electric shock, fire and a ceiling that fell or caved in. They distinguish flooding from a floodlight, fire from fire safety equipment, and loss of water from a phrase such as “no water leak.” Negated hazards such as “no gas smell,” “no fire” and “no shock” are removed first, so *"No sparks. The light flickers."* gives no suggestion. If the user already chose High, a lower suggestion is not offered.
@@ -320,7 +322,7 @@ The model was trained on the training split and its display policy was chosen on
 
 Before applying its display threshold, the model ranked the correct category first on **44 of 50 (88.0%)** categorized cases. Macro-F1 was **0.875**, and the most frequent test class represented **16.0%** of categorized cases.
 
-**Additional synthetic evaluation.** The 24 synthetic English and Taglish cases were prepared with prior knowledge of the phrase rules and test examples. The labels were fixed before scoring. This is a non-blind behavioral check. The model alone matched 14 of 14 suggestions across 24 cases. The app matched 15 of 17 suggestions and gave a category to one of three manual-review cases. Independent evaluation on human-authored reports remains outstanding. [Examples](ai/data/holdout.json) · [Results](ai/artifacts/holdout-results.json)
+**Additional synthetic evaluation.** The 24 synthetic English and Taglish cases were prepared with prior knowledge of the phrase rules and test examples. The labels were fixed before scoring. This is a non-blind behavioral check. The model alone matched 14 of 14 suggestions across 24 cases. The app matched 15 of 17 suggestions and gave a category to one of three manual-review cases. Independent evaluation on human-authored reports remains outstanding. [Analysis of both mismatches](#93-error-analysis) ? [Examples](ai/data/holdout.json) · [Results](ai/artifacts/holdout-results.json)
 
 ### 9.2 Per-category results (model's top-ranked category, before threshold)
 
@@ -349,7 +351,16 @@ Structural Damage is the weakest class for the model alone. Several of its test 
 
 “Basag ang doorknob.” has the corrected reference label Structural Damage. The app matched it through the doorknob rule. The model alone recognized zero vocabulary terms and deferred.
 
-Every app mismatch is a case where it spoke when the label said "let the user choose". None assigned a wrong category to a clearly categorized report.
+On the 57-description test set, both app mismatches were suggestions for cases labelled for manual review. In the 24-case synthetic evaluation, the app also suggested a wrong category for one labelled report.
+
+**App mismatches on the additional synthetic evaluation (2 of 17 suggestions)** ([results](ai/artifacts/holdout-results.json))
+
+| Description | Expected | App suggested | Model alone | Cause |
+|---|---|---|---|---|
+| "Rain is coming through the closed window frame and soaking the sill." | Water Leakage | Structural Damage | Water Leakage | The `window frame` rule matched. The Water Leakage rule looks for moisture cues such as *leak*, *drip* or *water* and missed *soaking*. The single rule match overrode the model's correct suggestion. |
+| "The fridge has stopped cooling and the stair rail has come loose as well." | Manual review (two problems) | Appliances | No suggestion | The `fridge` rule matched. The Structural Damage rule recognizes *railing* and *handrail* and missed *stair rail*. The app suggested the single matching category. The model deferred to manual review. |
+
+Across the 24 cases, the phrase rules raised coverage from 14 to 17 suggestions. Agreement among displayed suggestions fell from 14 of 14 for the model alone to 15 of 17 in the app. Both mismatches illustrate gaps in the vocabulary of the rules on `main`.
 
 ---
 
@@ -507,4 +518,4 @@ The **Tenant Trail team** developed the original tenant and landlord workflows (
 3. Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. [Chapter 12, section 12.6, Naive Bayes Models](https://aima.cs.berkeley.edu/contents.html)
 4. ITU-R. (2015). *Recommendation BT.709-6*, section 3.2. [Derivation of the luma signal coefficients](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf#page=6)
 5. Flutter documentation, https://docs.flutter.dev · Riverpod documentation, https://riverpod.dev
-6. Tenant Trail partner application. https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b
+6. Tenant Trail partner application, bundled revision. https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b
