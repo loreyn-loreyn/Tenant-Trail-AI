@@ -24,8 +24,7 @@ The core is a **multinomial Naive Bayes** text classifier written from scratch i
 | | |
 |---|---|
 | **Course** | CS 414 – Artificial Intelligence (CS-4101) |
-| **Bundled partner app** | [Tenant Trail at `9cec75d5`](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase) |
-| **Newer partner revision** | [Tenant Trail at `2dc1ad7a`](https://github.com/chapsuy/Tenant-Trail/tree/2dc1ad7abe713a53b480abb2383ad2a8aac37062) |
+| **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/1c4e519848b0521c491a0d0e55459872d57e9188) (Flutter and Supabase, `main` at `1c4e5198`) |
 | **Android release** | [v1.2.0](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.2.0) (demo mode, in-memory data). This build predates the current partner app snapshot, expanded urgency rules and room-aware similar-report search. Build from source to try the current version. [How to run](#11-how-to-run) |
 | **Video presentation** | [Presentation with live app demo](presentation.mp4) (9:31) |
 
@@ -68,14 +67,12 @@ The core is a **multinomial Naive Bayes** text classifier written from scratch i
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record, backed by an in-memory demo store or Supabase. The AI integration on `main` builds on partner commit `9cec75d5`. See [How to run](#11-how-to-run) for setup.
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record, backed by an in-memory demo store or Supabase. The AI integration on `main` builds on partner commit `1c4e5198`. See [How to run](#11-how-to-run) for setup.
 
 1. A **landlord** registers a rental unit through Add New Unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
-3. The landlord acknowledges or declines the report. After acknowledging it, the landlord proposes a repair visit. The tenant follows the timeline and can confirm the proposed time or ask to reschedule.
+3. When acknowledging a report, the landlord selects who covers the repair cost (landlord, tenant or both) and then proposes a repair visit. The tenant follows the timeline and can confirm the proposed time or ask to reschedule.
 4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. A resolved record can be exported as a PDF.
-
-The newer partner revision prompts the landlord to select who covers the repair cost when acknowledging a report. The choices are landlord, tenant or both. [Repair-cost workflow](https://github.com/chapsuy/Tenant-Trail/blob/2dc1ad7abe713a53b480abb2383ad2a8aac37062/tenant_trail/lib/features/issue_details/issue_details_screen.dart)
 
 The base app includes email and Google sign-in, password recovery through the `tenanttrail://reset-password` deep link in cloud mode, Terms of Service and Privacy Policy screens, and profile photo selection for both roles.
 
@@ -322,7 +319,7 @@ The model was trained on the training split and its display policy was chosen on
 
 Before applying its display threshold, the model ranked the correct category first on **44 of 50 (88.0%)** categorized cases. Macro-F1 was **0.875**, and the most frequent test class represented **16.0%** of categorized cases.
 
-**Additional synthetic evaluation.** The 24 synthetic English and Taglish cases were prepared with prior knowledge of the phrase rules and test examples. The labels were fixed before scoring. This is a non-blind behavioral check. The model alone matched 14 of 14 suggestions across 24 cases. The app matched 15 of 17 suggestions and gave a category to one of three manual-review cases. Independent evaluation on human-authored reports remains outstanding. [Analysis of both mismatches](#93-error-analysis) ? [Examples](ai/data/holdout.json) · [Results](ai/artifacts/holdout-results.json)
+**Additional synthetic evaluation.** The 24 synthetic English and Taglish cases were prepared with prior knowledge of the phrase rules and test examples. The labels were fixed before scoring. This is a non-blind behavioral check. The model alone matched 14 of 14 suggestions across 24 cases. The app matched 15 of 17 suggestions and gave a category to one of three manual-review cases. Independent evaluation on human-authored reports remains outstanding. [Analysis of both mismatches](#93-error-analysis) · [Examples](ai/data/holdout.json) · [Results](ai/artifacts/holdout-results.json)
 
 ### 9.2 Per-category results (model's top-ranked category, before threshold)
 
@@ -392,7 +389,9 @@ flutter pub get
 flutter run
 ```
 
-Sign in as `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo` (password `password123`). Open **Log Issue**, type a description such as *"Barado yung lababo"* and tap **Suggest category with AI**, **Review urgency** or **Check similar reports**. Cloud mode uses a configured Supabase project and the `BACKEND_MODE=cloud`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` Dart defines. [Backend configuration](tenant_trail/lib/backend/config/app_config.dart) The [earlier Android demo release](https://github.com/loreyn-loreyn/Tenant-Trail-AI/releases/tag/v1.2.0) predates this integration update.
+Sign in as `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo` (password `password123`). Open **Log Issue**, type a description such as *"Barado yung lababo"* and tap **Suggest category with AI**, **Review urgency** or **Check similar reports**. Cloud mode uses a configured Supabase project and the `BACKEND_MODE=cloud`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` Dart defines. [Backend configuration](tenant_trail/lib/backend/config/app_config.dart)
+
+Android debug builds use the local debug keystore that Gradle creates automatically. Attach an Android device or start an emulator, then run `flutter run` from `tenant_trail/`.
 
 ### 11.2 Retrain, update the app and verify
 
@@ -507,7 +506,7 @@ Tenant-Trail-AI/
 
 ### Acknowledgements
 
-The **Tenant Trail team** developed the original tenant and landlord workflows ([chapsuy/Tenant-Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b)). See also the [repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-AI/graphs/contributors).
+The **Tenant Trail team** developed the original tenant and landlord workflows ([chapsuy/Tenant-Trail](https://github.com/chapsuy/Tenant-Trail/tree/1c4e519848b0521c491a0d0e55459872d57e9188)). See also the [repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-AI/graphs/contributors).
 
 ---
 
@@ -518,4 +517,4 @@ The **Tenant Trail team** developed the original tenant and landlord workflows (
 3. Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. [Chapter 12, section 12.6, Naive Bayes Models](https://aima.cs.berkeley.edu/contents.html)
 4. ITU-R. (2015). *Recommendation BT.709-6*, section 3.2. [Derivation of the luma signal coefficients](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf#page=6)
 5. Flutter documentation, https://docs.flutter.dev · Riverpod documentation, https://riverpod.dev
-6. Tenant Trail partner application, bundled revision. https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b
+6. Tenant Trail partner application, bundled revision. https://github.com/chapsuy/Tenant-Trail/tree/1c4e519848b0521c491a0d0e55459872d57e9188
